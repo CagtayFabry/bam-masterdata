@@ -7,12 +7,15 @@ from bam_masterdata.datamodel.v0.object_types import (
     Instrument,
     MaterialV1,
     Named,
-    ParameterSet,
     RawMaterialCode,
     Sample,
 )
-from bam_masterdata.datamodel.v0.welding.object_types import LaserMagnet
+from bam_masterdata.datamodel.v0.welding.object_types import (
+    LaserMagnet,
+    WeldingEquipment,
+)
 from bam_masterdata.metadata.definitions import ObjectTypeDef, PropertyTypeAssignment
+from bam_masterdata.metadata.entities import ObjectType
 
 
 class CuttingProcess(ExperimentalStep):
@@ -339,7 +342,7 @@ class RobotExecution(ExperimentalStep):
     )
 
 
-class WeldingTorchNeck(Instrument):
+class WeldingTorchNeck(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.WELDING_TORCH_NECK",
         description="The neck component of an arc welding torch.",
@@ -347,7 +350,7 @@ class WeldingTorchNeck(Instrument):
     )
 
 
-class WeldingGasNozzel(Instrument):
+class WeldingGasNozzel(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.WELDING_GAS_NOZZEL",
         description="The gas nozzle component of an arc welding torch.",
@@ -355,7 +358,7 @@ class WeldingGasNozzel(Instrument):
     )
 
 
-class WeldingContactTip(Instrument):
+class WeldingContactTip(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.WELDING_CONTACT_TIP",
         description="The contact tip component of an arc welding torch.",
@@ -371,7 +374,7 @@ class CameraCalibration(ExperimentalStep):
     )
 
 
-class CameraCalibrationParameters(ParameterSet):
+class CameraCalibrationParameters(ObjectType):
     defs = ObjectTypeDef(
         code="PARAMETER_SET.CAMERA_CALIBRATION_PARAMETERS",
         description="Parameters obtained from a camera calibration run.",
@@ -907,7 +910,7 @@ class Pyrometer(Instrument):
     )
 
 
-class LoadCell(Instrument):
+class LoadCell(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.LOAD_CELL",
         description="An instrument for measuring force.",
@@ -945,7 +948,7 @@ class LoadCell(Instrument):
     )
 
 
-class LaserWeldOptic(Instrument):
+class LaserWeldOptic(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.LASER_WELD_OPTIC",
         description="Welding head optic used for laser welding or cutting.",
@@ -1058,7 +1061,7 @@ class LaserWeldOptic(Instrument):
     )
 
 
-class LaserFiber(Instrument):
+class LaserFiber(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.LASER_FIBER",
         description="Fiber for transporting a laser beam.",
@@ -1138,7 +1141,7 @@ class LaserFiber(Instrument):
     )
 
 
-class HydraulicTable(Instrument):
+class HydraulicTable(WeldingEquipment):
     defs = ObjectTypeDef(
         code="INSTRUMENT.HYDRAULIC_TABLE",
         description="Sample holder with hydraulic setup for strain application.",
