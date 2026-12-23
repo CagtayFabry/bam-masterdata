@@ -1270,6 +1270,49 @@ class LaserType(VocabularyType):
         description="Quantum cascade laser",
     )
 
+    fiber = VocabularyTerm(
+        code="FIBER",
+        label="Fiber laser",
+        description="Fiber based solid-state laser.",
+    )
+
+    disk = VocabularyTerm(
+        code="DISK",
+        label="Disk laser",
+        description="Disk-based solid state laser.",
+    )
+
+
+class LaserGainMedium(VocabularyType):
+    defs = VocabularyTypeDef(
+        code="LASER_GAIN_MEDIUM",
+        description="Material in which optical gain is produced.",
+    )
+
+    nd_yag = VocabularyTerm(
+        code="ND_YAG",
+        label="Nd:YAG",
+        description="Neodymium-doped yttrium aluminum garnet.",
+    )
+
+    yb_yag = VocabularyTerm(
+        code="YB_YAG",
+        label="Yb:YAG",
+        description="Ytterbium-doped yttrium aluminum garnet.",
+    )
+
+    yb_doped_silica = VocabularyTerm(
+        code="YB_DOPED_SILICA",
+        label="Ytterbium-doped silica",
+        description="Silica glass doped with ytterbium.",
+    )
+
+    semiconductor = VocabularyTerm(
+        code="SEMICONDUCTOR",
+        label="Semiconductor",
+        description="Semiconductor material serving as the optical gain medium.",
+    )
+
 
 class DetectorType(VocabularyType):
     defs = VocabularyTypeDef(

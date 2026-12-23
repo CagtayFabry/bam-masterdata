@@ -1,73 +1,65 @@
 # AUTO-GENERATED CLASS HIERARCHY — DO NOT EDIT
 #
-# Activity
+# PhysicalObject*
+# └── WeldingWire
+#
+# Activity*
 # └── RobotExecution
 #
-# Context
+# Context*
 # ├── WeldingProcess
 # ├── CuttingProcess
 # ├── WeldSegment
 # ├── SimulationDomain
 # └── MaterialData
 #
-# Processing
+# Processing*
 # ├── Welding
 # │   └── LaserCTW
 # └── Cutting
 #
-# ParameterSet
+# ParameterSet*
 # └── CameraCalibrationParameters
 #
-# Sample
+# Sample*
 # ├── Component
+# ├── Weldment
 # ├── WeldingJoint
 # ├── Workpiece
 # └── Weld
 #
-# PhysicalObject
-# └── WeldingWire
-#
-# Material
+# Material*
 # ├── MetallicAlloy
 # ├── GasMixture
 # └── WeldingWireAlloy
 #
-# Equipment
-# ├── Lens
+# Instrument*
+# ├── GmawWeldingPowerSource
+# ├── Robot
+# ├── Pyrometer
+# └── LoadCell
+#
+# Equipment*
 # ├── Positioner
 # ├── RobotController
 # ├── StationLayout
+# ├── TorchHead
 # ├── WeldingTorchNeck
 # ├── WeldingGasNozzel
 # ├── WeldingContactTip
+# ├── Lens
 # ├── LaserWeldOptic
 # ├── LaserFiber
 # └── HydraulicTable
 #
-# Sensor
-# ├── Camera
-# └── LaserLineScanner
-#
-# Instrument
-# ├── GmawWeldingPowerSource
-# ├── Robot
-# ├── LaserSource
-# ├── Pyrometer
-# └── LoadCell
-#
-# Measurement
-# ├── ProfileScan
-# ├── ImageSeries
-# └── VideoRecording
-#
-# Analysis
+# Analysis*
 # └── CameraCalibration
 #
-# Computation
+# Computation*
 # ├── Meshing
 # └── AnsisFluentRun
 #
-# Software
+# Software*
 # ├── UDFModel
 # └── AnsisFluent
 #
@@ -75,15 +67,11 @@
 
 """Object type definitions related to welding experiments and simulation."""
 
-from bam_masterdata.datamodel.v1.entities import Material
 from bam_masterdata.metadata.definitions import ObjectTypeDef, PropertyTypeAssignment
 
 from ..activities import (
     Analysis,
-    Calibration,
     Computation,
-    Experiment,
-    Measurement,
     Processing,
 )
 from ..base_objects import (
@@ -91,15 +79,12 @@ from ..base_objects import (
 )
 from ..entities import (
     Context,
-    Device,
-    Entity,
     Equipment,
     Instrument,
     Material,
     ParameterSet,
     PhysicalObject,
     Sample,
-    Sensor,
     Software,
 )
 
@@ -1100,15 +1085,6 @@ class MetallicAlloy(Material):
     # nickel (EN 10269)
     # titanium (DIN 17860 ?)
 
-    alias = PropertyTypeAssignment(
-        code="ALIAS",
-        data_type="VARCHAR",
-        property_label="Alternative name",
-        description="Alternative name, abbreviation, or nickname for the alloy.",
-        section="Material Details",
-        mandatory=False,
-    )
-
     material_group = PropertyTypeAssignment(
         code="MATERIAL_GROUP",
         data_type="VARCHAR",
@@ -1238,16 +1214,6 @@ class WeldingWireAlloy(Material):
         generated_code_prefix="",
     )
 
-    alias = PropertyTypeAssignment(
-        code="ALIAS",
-        data_type="VARCHAR",
-        property_label="Alternative name",
-        description="Alternative name, abbreviation, or nickname for the alloy.",
-        section="Material Details",
-        mandatory=False,
-        prev_versions=["ALIAS:v0"],
-    )
-
     material_group = PropertyTypeAssignment(
         code="MATERIAL_GROUP",
         data_type="VARCHAR",
@@ -1341,26 +1307,6 @@ class GmawWeldingPowerSource(Instrument):
         prev_versions=["WELDING.ARC_CURRENT_CONTINUOUS:v0"],
     )
 
-    firmware_version = PropertyTypeAssignment(
-        code="FIRMWARE_VERSION",
-        data_type="VARCHAR",
-        property_label="Firmware version",
-        description="Currently installed firmware version.",
-        section="Software Information",
-        mandatory=False,
-        prev_versions=["FIRMWARE_VERSION:v0"],
-    )
-
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
-    )
-
 
 class Positioner(Equipment):
     defs = ObjectTypeDef(
@@ -1402,16 +1348,6 @@ class Positioner(Equipment):
         prev_versions=["POSITIONER_PAYLOAD_MAX:v0"],
     )
 
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
-    )
-
 
 class RobotController(Equipment):
     defs = ObjectTypeDef(
@@ -1439,26 +1375,6 @@ class RobotController(Equipment):
         section="Controller Information",
         mandatory=False,
         prev_versions=["ROBOT_CONTROLLER_AXIS_COUNT_EXTERNAL:v0"],
-    )
-
-    firmware_version = PropertyTypeAssignment(
-        code="FIRMWARE_VERSION",
-        data_type="VARCHAR",
-        property_label="Firmware version",
-        description="Currently installed firmware version.",
-        section="Software Information",
-        mandatory=False,
-        prev_versions=["FIRMWARE_VERSION:v0"],
-    )
-
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
     )
 
 
@@ -1513,16 +1429,6 @@ class Robot(Instrument):
         prev_versions=["ROBOT_AXIS_COUNT:v0"],
     )
 
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
-    )
-
 
 class StationLayout(Equipment):
     defs = ObjectTypeDef(
@@ -1530,16 +1436,6 @@ class StationLayout(Equipment):
         prev_versions=["INSTRUMENT.WELDING_EQUIPMENT.STATION_LAYOUT:v0"],
         description="""Layout and configuration of a welding station""",
         generated_code_prefix="STATION_LAYOUT",
-    )
-
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
     )
 
 
@@ -1560,16 +1456,6 @@ class TorchHead(Equipment):
         section="General Information",
         mandatory=False,
         prev_versions=["WELDING.TORCH_TYPE:v0"],
-    )
-
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
     )
 
 
@@ -1602,98 +1488,6 @@ class WeldingContactTip(Equipment):
 # -------------------------
 
 
-class Camera(Sensor):
-    defs = ObjectTypeDef(
-        code="CAMERA",
-        description="A camera for recording still images or video.",
-        generated_code_prefix="CAMERA",
-        prev_versions=["INSTRUMENT.CAMERA:v0"],
-    )
-
-    image_sensor_name = PropertyTypeAssignment(
-        code="IMAGE_SENSOR_NAME",
-        data_type="VARCHAR",
-        property_label="Image sensor model",
-        description="Model designation of the image sensor.",
-        section="Camera Information",
-        mandatory=False,
-        prev_versions=["IMAGE_SENSOR_NAME:v0"],
-    )
-
-    image_sensor_size = PropertyTypeAssignment(
-        code="IMAGE_SENSOR_SIZE",
-        data_type="VARCHAR",
-        property_label="Image sensor size",
-        description="Size or format designation of the image sensor.",
-        section="Camera Information",
-        mandatory=False,
-        prev_versions=["IMAGE_SENSOR_SIZE:v0"],
-    )
-
-    image_sensor_resolution_horizontal = PropertyTypeAssignment(
-        code="IMAGE_SENSOR_RESOLUTION_HORIZONTAL",
-        data_type="INTEGER",
-        property_label="Horizontal sensor resolution",
-        description="Number of pixels across the sensor image.",
-        units="pixel",
-        section="Camera Information",
-        mandatory=False,
-        prev_versions=["IMAGE_SENSOR_RESOLUTION_HORIZONTAL:v0"],
-    )
-
-    image_sensor_resolution_vertical = PropertyTypeAssignment(
-        code="IMAGE_SENSOR_RESOLUTION_VERTICAL",
-        data_type="INTEGER",
-        property_label="Vertical sensor resolution",
-        description="Number of pixels down the sensor image.",
-        units="pixel",
-        section="Camera Information",
-        mandatory=False,
-        prev_versions=["IMAGE_SENSOR_RESOLUTION_VERTICAL:v0"],
-    )
-
-    image_sensor_framerate = PropertyTypeAssignment(
-        code="IMAGE_SENSOR_FRAMERATE",
-        data_type="REAL",
-        property_label="Frame rate at full resolution",
-        description="Maximum frame rate at full sensor resolution, expressed in frames per second.",
-        units="Hz",
-        section="Camera Information",
-        mandatory=False,
-        prev_versions=["IMAGE_SENSOR_FRAMERATE:v0"],
-    )
-
-    lens_mount_type = PropertyTypeAssignment(
-        code="LENS_MOUNT_TYPE",
-        data_type="VARCHAR",
-        property_label="Lens mount",
-        description="Mount type used to connect the lens and camera.",
-        section="Optics",
-        mandatory=False,
-        prev_versions=["LENS_MOUNT_TYPE:v0"],
-    )
-
-    firmware_version = PropertyTypeAssignment(
-        code="FIRMWARE_VERSION",
-        data_type="VARCHAR",
-        property_label="Firmware version",
-        description="Currently installed firmware version.",
-        section="Software Information",
-        mandatory=False,
-        prev_versions=["FIRMWARE_VERSION:v0"],
-    )
-
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
-    )
-
-
 class Lens(Equipment):
     defs = ObjectTypeDef(
         code="LENS",
@@ -1706,7 +1500,7 @@ class Lens(Equipment):
         code="LENS_MOUNT_TYPE",
         data_type="VARCHAR",
         property_label="Lens mount",
-        description="Mount type used to connect the lens and camera.",
+        description="The lens mount of a camera or lens",
         section="Optics",
         mandatory=False,
         prev_versions=["LENS_MOUNT_TYPE:v0"],
@@ -1751,178 +1545,6 @@ class Lens(Equipment):
         section="Lens Information",
         mandatory=False,
         prev_versions=["LENS_CONFOCAL:v0"],
-    )
-
-
-class LaserLineScanner(Sensor):
-    defs = ObjectTypeDef(
-        code="LASER_LINE_SCANNER",
-        description="A scanner that measures two-dimensional profiles along a laser line.",
-        generated_code_prefix="LASER_LINE_SCANNER",
-        prev_versions=["INSTRUMENT.LASER_LINE_SCANNER:v0"],
-    )
-
-    z_min = PropertyTypeAssignment(
-        code="LASER_SCANNER_Z_MIN",
-        data_type="REAL",
-        property_label="Minimum Z distance",
-        description="Lower measurement distance along the depth axis.",
-        units="mm",
-        section="Measurement Range",
-        mandatory=False,
-        prev_versions=["INSTRUMENT.LASER_SCANNER.Z_MIN:v0"],
-    )
-
-    z_max = PropertyTypeAssignment(
-        code="LASER_SCANNER_Z_MAX",
-        data_type="REAL",
-        property_label="Maximum Z distance",
-        description="Upper measurement distance along the depth axis.",
-        units="mm",
-        section="Measurement Range",
-        mandatory=False,
-        prev_versions=["INSTRUMENT.LASER_SCANNER.Z_MAX:v0"],
-    )
-
-    x_min = PropertyTypeAssignment(
-        code="LASER_SCANNER_X_MIN",
-        data_type="REAL",
-        property_label="Minimum X position",
-        description="Lower lateral measurement limit along the laser line.",
-        units="mm",
-        section="Measurement Range",
-        mandatory=False,
-        prev_versions=["INSTRUMENT.LASER_SCANNER.X_MIN:v0"],
-    )
-
-    x_max = PropertyTypeAssignment(
-        code="LASER_SCANNER_X_MAX",
-        data_type="REAL",
-        property_label="Maximum X position",
-        description="Upper lateral measurement limit along the laser line.",
-        units="mm",
-        section="Measurement Range",
-        mandatory=False,
-        prev_versions=["INSTRUMENT.LASER_SCANNER.X_MAX:v0"],
-    )
-
-    line_resolution = PropertyTypeAssignment(
-        code="LASER_SCANNER_LINE_RESOLUTION",
-        data_type="INTEGER",
-        property_label="Maximum line resolution",
-        description="Maximum number of measurement points per profile.",
-        section="Scanner Specifications",
-        mandatory=False,
-        prev_versions=["INSTRUMENT.LASER_SCANNER.LINE_RESOLUTION:v0"],
-    )
-
-    laser_wavelength = PropertyTypeAssignment(
-        code="LASER_WAVELENGTH",
-        data_type="VARCHAR",
-        property_label="Laser wavelength",
-        description="Emitted wavelength in nm, recorded as text.",
-        section="Scanner Specifications",
-        mandatory=False,
-        prev_versions=["LASER_WAVELENGTH:v0"],
-    )
-
-    laser_class = PropertyTypeAssignment(
-        code="LASER_CLASS",
-        data_type="VARCHAR",
-        property_label="Laser class",
-        description="Laser safety classification recorded for the scanner.",
-        section="Scanner Specifications",
-        mandatory=False,
-        prev_versions=["LASER_CLASS:v0"],
-    )
-
-    firmware_version = PropertyTypeAssignment(
-        code="FIRMWARE_VERSION",
-        data_type="VARCHAR",
-        property_label="Firmware version",
-        description="Currently installed firmware version.",
-        section="Software Information",
-        mandatory=False,
-        prev_versions=["FIRMWARE_VERSION:v0"],
-    )
-
-    last_systemcheck = PropertyTypeAssignment(
-        code="LAST_SYSTEMCHECK",
-        data_type="DATE",
-        property_label="Last system check",
-        description="Date of the most recent system check.",
-        section="Additional Information",
-        mandatory=False,
-        prev_versions=["LAST_SYSTEMCHECK:v0"],
-    )
-
-
-class LaserSource(Instrument):
-    defs = ObjectTypeDef(
-        code="LASER_SOURCE",
-        description="""Laser beam generator""",
-        generated_code_prefix="",
-    )
-
-    laser_type = PropertyTypeAssignment(
-        code="LASER_TYPE",
-        data_type="CONTROLLEDVOCABULARY",
-        vocabulary_code="LASER_TYPES",
-        property_label="Laser type",
-        description="Type of laser source.",
-        section="Laser Specifications",
-        mandatory=False,
-    )
-
-    laser_gain_medium = PropertyTypeAssignment(
-        code="LASER_GAIN_MEDIUM",
-        data_type="CONTROLLEDVOCABULARY",
-        vocabulary_code="LASER_GAIN_MEDIUM",
-        property_label="Laser gain medium",
-        description="Material that provides optical gain in the laser.",
-        section="Laser Specifications",
-        mandatory=False,
-        prev_versions=["LASER_GAIN_MEDIUM:v0"],
-    )
-
-    wavelength = PropertyTypeAssignment(
-        code="WAVELENGTH",
-        data_type="REAL",
-        property_label="Wavelength",
-        description="Emission wavelength of the laser.",
-        units="nm",
-        section="Laser Specifications",
-        mandatory=False,
-    )
-
-    output_power_max = PropertyTypeAssignment(
-        code="OUTPUT_POWER_MAX",
-        data_type="REAL",
-        property_label="Maximum output power",
-        description="Maximum continuous-wave optical output power.",
-        units="kW",
-        section="Laser Specifications",
-        mandatory=False,
-    )
-
-    output_power_min = PropertyTypeAssignment(
-        code="OUTPUT_POWER_MIN",
-        data_type="REAL",
-        property_label="Minimum output power",
-        description="Minimum continuous-wave optical output power.",
-        units="kW",
-        section="Laser Specifications",
-        mandatory=False,
-    )
-
-    bpp = PropertyTypeAssignment(
-        code="BPP",
-        data_type="REAL",
-        property_label="Beam parameter product",
-        description="Measure of the quality and focusability of the laser beam.",
-        units="mm*mrad",
-        section="Laser Specifications",
-        mandatory=False,
     )
 
 
@@ -2260,150 +1882,6 @@ class HydraulicTable(Equipment):
 # -------------------------
 # SIMULATION
 # -------------------------
-
-
-class ProfileScan(Measurement):
-    defs = ObjectTypeDef(
-        code="PROFILE_SCAN",
-        description="A series of two-dimensional line sensor readings.",
-        generated_code_prefix="PROFILE_SCAN",
-        prev_versions=["EXPERIMENTAL_STEP.PROFILE_SCAN:v0"],
-    )
-
-    scan_line_count = PropertyTypeAssignment(
-        code="SCAN_LINE_COUNT",
-        data_type="INTEGER",
-        property_label="Scan line count",
-        description="Number of scan lines recorded.",
-        section="Scan Information",
-        mandatory=False,
-        prev_versions=["SCAN_LINE_COUNT:v0"],
-    )
-
-    scan_line_resolution = PropertyTypeAssignment(
-        code="SCAN_LINE_RESOLUTION",
-        data_type="INTEGER",
-        property_label="Scan line resolution",
-        description="Number of measurement points per scan line.",
-        units="pixel",
-        section="Scan Information",
-        mandatory=False,
-        prev_versions=["SCAN_LINE_RESOLUTION:v0"],
-    )
-
-
-class ImageSeries(Measurement):
-    defs = ObjectTypeDef(
-        code="IMAGE_SERIES",
-        description="A series of one or more still image recordings.",
-        generated_code_prefix="IMAGE_SERIES",
-        prev_versions=["EXPERIMENTAL_STEP.IMAGE_SERIES:v0"],
-    )
-
-    image_horizontal_resolution = PropertyTypeAssignment(
-        code="IMAGE_HORIZONTAL_RESOLUTION",
-        data_type="INTEGER",
-        property_label="Horizontal image resolution",
-        description="Number of pixels across each image.",
-        units="pixel",
-        section="Image Series Information",
-        mandatory=False,
-        prev_versions=["IMAGE_HORIZONTAL_RESOLUTION:v0"],
-    )
-
-    image_vertical_resolution = PropertyTypeAssignment(
-        code="IMAGE_VERTICAL_RESOLUTION",
-        data_type="INTEGER",
-        property_label="Vertical image resolution",
-        description="Number of pixels down each image.",
-        units="pixel",
-        section="Image Series Information",
-        mandatory=False,
-        prev_versions=["IMAGE_VERTICAL_RESOLUTION:v0"],
-    )
-
-    image_series_count = PropertyTypeAssignment(
-        code="IMAGE_SERIES_COUNT",
-        data_type="INTEGER",
-        property_label="Number of images recorded",
-        description="Number of still images in the series.",
-        section="Image Series Information",
-        mandatory=False,
-        prev_versions=["IMAGE_SERIES_COUNT:v0"],
-    )
-
-
-class VideoRecording(Measurement):
-    defs = ObjectTypeDef(
-        code="VIDEO_RECORDING",
-        prev_versions=["EXPERIMENTAL_STEP.VIDEO_RECORDING:v0"],
-        description="""An experimental step describing a video recording""",
-        generated_code_prefix="VIDEO_RECORDING",
-    )
-
-    video_horizontal_resolution = PropertyTypeAssignment(
-        code="VIDEO_HORIZONTAL_RESOLUTION",
-        data_type="INTEGER",
-        property_label="Horizontal video resolution",
-        description="Number of pixels across each video frame.",
-        units="pixel",
-        section="Video Information",
-        mandatory=False,
-        prev_versions=["IMAGE_HORIZONTAL_RESOLUTION:v0"],
-    )
-
-    video_vertical_resolution = PropertyTypeAssignment(
-        code="VIDEO_VERTICAL_RESOLUTION",
-        data_type="INTEGER",
-        property_label="Vertical video resolution",
-        description="Number of pixels down each video frame.",
-        units="pixel",
-        section="Video Information",
-        mandatory=False,
-        prev_versions=["IMAGE_VERTICAL_RESOLUTION:v0"],
-    )
-
-    video_frame_per_seconds = PropertyTypeAssignment(
-        code="VIDEO_FRAME_PER_SECONDS",
-        data_type="INTEGER",
-        property_label="Average frame rate",
-        description="""Average video framerate""",
-        units="Hz",
-        section="Video Information",
-        mandatory=False,
-        prev_versions=["VIDEO_FRAME_PER_SECONDS:v0"],
-    )
-
-    video_codec = PropertyTypeAssignment(
-        code="VIDEO_CODEC",
-        data_type="VARCHAR",
-        property_label="Video codec",
-        description="""Video codec used during recording (if applicable)""",
-        section="Video Information",
-        mandatory=False,
-        prev_versions=["VIDEO_CODEC:v0"],
-    )
-
-    video_dynamic_framerate = PropertyTypeAssignment(
-        code="VIDEO_DYNAMIC_FRAMERATE",
-        data_type="BOOLEAN",
-        property_label="Variable frame rate",
-        description="""Flag to indicate that the video frame rate varies over time""",
-        section="Video Information",
-        mandatory=False,
-        prev_versions=["VIDEO_DYNAMIC_FRAMERATE:v0"],
-    )
-
-    camera_shutter_mode = PropertyTypeAssignment(
-        code="CAMERA_SHUTTER_MODE",
-        data_type="CONTROLLEDVOCABULARY",
-        vocabulary_code="CAMERA_SHUTTER_MODE",
-        property_label="Shutter mode",
-        description="""The shutter mode used for video recording""",
-        section="Video Information",
-        mandatory=False,
-        prev_versions=["CAMERA_SHUTTER_MODE:v0"],
-    )
 
 
 class CameraCalibration(Analysis):

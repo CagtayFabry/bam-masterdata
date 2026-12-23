@@ -565,6 +565,47 @@ class Laser(Instrument):
         prev_versions=["LASER_TYPE:v0"],
     )
 
+    laser_gain_medium = PropertyTypeAssignment(
+        code="LASER_GAIN_MEDIUM",
+        data_type="CONTROLLEDVOCABULARY",
+        vocabulary_code="LASER_GAIN_MEDIUM",
+        property_label="Laser gain medium",
+        description="Material that provides optical gain in the laser.",
+        mandatory=False,
+        section="Laser Specifications",
+        prev_versions=["LASER_GAIN_MEDIUM:v0"],
+    )
+
+    output_power_max_kilowatt = PropertyTypeAssignment(
+        code="OUTPUT_POWER_MAX_KILOWATT",
+        data_type="REAL",
+        property_label="Maximum output power",
+        units="kilowatt",
+        description="Maximum continuous-wave optical output power.",
+        mandatory=False,
+        section="Laser Specifications",
+    )
+
+    output_power_min_kilowatt = PropertyTypeAssignment(
+        code="OUTPUT_POWER_MIN_KILOWATT",
+        data_type="REAL",
+        property_label="Minimum output power",
+        units="kilowatt",
+        description="Minimum continuous-wave optical output power.",
+        mandatory=False,
+        section="Laser Specifications",
+    )
+
+    beam_parameter_product = PropertyTypeAssignment(
+        code="BEAM_PARAMETER_PRODUCT",
+        data_type="REAL",
+        property_label="Beam parameter product",
+        units="millimeter*milliradian",
+        description="Measure of the quality and focusability of the laser beam.",
+        mandatory=False,
+        section="Laser Specifications",
+    )
+
 
 class LaserLineScanner(Instrument):
     defs = ObjectTypeDef(

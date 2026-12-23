@@ -4,28 +4,6 @@ from bam_masterdata.metadata.definitions import VocabularyTerm, VocabularyTypeDe
 from bam_masterdata.metadata.entities import VocabularyType
 
 
-class CameraShutterMode(VocabularyType):
-    defs = VocabularyTypeDef(
-        code="CAMERA_SHUTTER_MODE",
-        prev_versions=["CAMERA_SHUTTER_MODE:v0"],
-        description="""Shutter modes of digital cameras//Belichtungsmodi digitaler Bildsensoren""",
-    )
-
-    camera_shutter_global = VocabularyTerm(
-        code="CAMERA_SHUTTER_GLOBAL",
-        prev_versions=["CAMERA_SHUTTER_GLOBAL:v0"],
-        label="global shutter",
-        description="""Global shutter//Global shutter""",
-    )
-
-    camera_shutter_rolling = VocabularyTerm(
-        code="CAMERA_SHUTTER_ROLLING",
-        prev_versions=["CAMERA_SHUTTER_ROLLING:v0"],
-        label="rolling shutter",
-        description="""Rolling shutter//Rolling shutter""",
-    )
-
-
 class GmawTorchType(VocabularyType):
     defs = VocabularyTypeDef(
         code="GMAW_TORCH_TYPE",
@@ -263,21 +241,6 @@ class FiberTypes(VocabularyType):
     structured = VocabularyTerm(
         code="STRUCTURED", label="Structured", description="Structured fiber."
     )
-
-
-class LaserTypes(VocabularyType):
-    defs = VocabularyTypeDef(
-        code="LASER_TYPES",
-        description="Types of laser active media.",
-    )
-
-    fiber = VocabularyTerm(code="FIBER", label="Fiber", description="Fiber laser.")
-
-    disk = VocabularyTerm(code="DISK", label="Disk", description="Disk laser.")
-
-    diode = VocabularyTerm(code="DIODE", label="Diode", description="Diode laser.")
-
-    nd_yag = VocabularyTerm(code="ND_YAG", label="Nd:YAG", description="Nd:YAG laser.")
 
 
 class SensorPrinciples(VocabularyType):
@@ -671,37 +634,6 @@ class GrooveTypes(VocabularyType):
         code="4.1.3",
         label="4.1.3 (Frontal-Face-Groove)",
         description="Frontal-Face-Groove with code number 4.1.3.",
-    )
-
-
-class LaserGainMedium(VocabularyType):
-    defs = VocabularyTypeDef(
-        code="LASER_GAIN_MEDIUM",
-        description="""Material in which optical gain is produced//Material, in dem die optische Verstärkung stattfindet""",
-    )
-
-    nd_yag = VocabularyTerm(
-        code="ND_YAG",
-        label="Nd:YAG",
-        description="""Neodymium-doped yttrium aluminum garnet//Neodym-dotierter Yttrium-Aluminium-Granat""",
-    )
-
-    yb_yag = VocabularyTerm(
-        code="YB_YAG",
-        label="Yb:YAG",
-        description="""Ytterbium-doped yttrium aluminum garnet//Ytterbium-dotierter Yttrium-Aluminium-Granat""",
-    )
-
-    yb_doped_silica = VocabularyTerm(
-        code="YB_DOPED_SILICA",
-        label="Ytterbium-doped silica",
-        description="""Silica glass doped with ytterbium//Ytterbium-dotiertes Siliziumdioxidglas""",
-    )
-
-    semiconductor = VocabularyTerm(
-        code="SEMICONDUCTOR",
-        label="Semiconductor",
-        description="""Semiconductor material serving as the optical gain medium//Halbleitermaterial als optisches Verstärkungsmedium""",
     )
 
 
