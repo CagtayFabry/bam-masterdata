@@ -1312,7 +1312,7 @@ class Camera(Instrument):
     )
 
 
-class Lens(Camera):
+class Lens(Instrument):
     defs = ObjectTypeDef(
         code="INSTRUMENT.CAMERA.LENS",
         description="""Lens used together with imaging camera//Objektiv für Bildaufnahmen mit einer Kamera""",
@@ -1351,6 +1351,15 @@ class Lens(Camera):
         data_type="BOOLEAN",
         property_label="Confocal",
         description="""Confocal optics//Konfokale Linse""",
+        mandatory=False,
+        section="Lens Information",
+    )
+
+    lens_mount_type = PropertyTypeAssignment(
+        code="LENS_MOUNT_TYPE",
+        data_type="VARCHAR",
+        property_label="Lens mount",
+        description="""The lens mount of a camera or lens//Art des Objektivanschluss""",
         mandatory=False,
         section="Lens Information",
     )
